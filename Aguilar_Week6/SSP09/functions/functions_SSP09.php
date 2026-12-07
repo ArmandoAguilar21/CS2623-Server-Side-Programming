@@ -24,8 +24,14 @@ function frosty_guessing(
     // Check whether the letter was already guessed
     if (str_contains($guess_tracked, $guess_letter)) {
 
+        echo "<p>You already guessed that letter!</p>";
+
+        // Count repeated guesses as incorrect
         $guess_count_wrong++;
-        $guess_image++;
+
+        if ($guess_image < 5) {
+            $guess_image++;
+        }
 
     } else {
 
@@ -49,9 +55,12 @@ function frosty_guessing(
 
         } else {
 
-            // Incorrect guess
+            // Incorrect guess: Frosty melts!
             $guess_count_wrong++;
-            $guess_image++;
+
+            if ($guess_image < 5) {
+                $guess_image++;
+            }
         }
     }
 
@@ -75,6 +84,12 @@ function frosty_guessing(
             . "</strong></p>";
     }
 
+    // Check whether Frosty has completely melted
+    elseif ($guess_image >= 5) {
+
+        echo "<p><strong>Game Over! Frosty has melted!</strong></p>";
+    }
+
     // Display the current game
     frosty_round(
         $game_started,
@@ -92,6 +107,7 @@ function frosty_guessing(
 
 // Display the current game information
 function frosty_round(
+    
     string $game_started,
     string $game_lastGuess,
     int $secretWord_len,
@@ -145,19 +161,20 @@ function frosty_round(
         . "</p>";
 
     echo "<p><strong>Guessed letters:</strong> "
+    
         . htmlspecialchars($guess_tracked, ENT_QUOTES, "UTF-8")
         . "</p>";
 
     // Display the current Frosty image
-    $img = "images/frosty" . $guess_image . ".png";
+$img = "images/frosty" . $guess_image . ".png";
 
-    echo "<p><strong>Frosty is currently at:</strong></p>";
+echo "<p><strong>Frosty's melting stage:</strong></p>";
 
-    echo "<img src='"
-        . htmlspecialchars($img, ENT_QUOTES, "UTF-8")
-        . "' alt='Frosty stage "
-        . $guess_image
-        . "'>";
+echo "<img src='"
+    . htmlspecialchars($img, ENT_QUOTES, "UTF-8")
+    . "' alt='Frosty stage "
+    . $guess_image
+    . "'>";
 
     echo "</div>";
 }

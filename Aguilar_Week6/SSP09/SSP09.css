@@ -3,19 +3,18 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     padding: 30px 15px;
     font-family: Arial, Helvetica, sans-serif;
-    background: linear-gradient(135deg, #dff6ff, #8ecae6, #caf0f8);
+    background: linear-gradient(to bottom, #0790cf, #8ecae6, #0717fd);
     color: #17324d;
     min-height: 100vh;
 }
-
 /* Main game container */
 .game-container {
-    max-width: 850px;
+    max-width: 750px;
+    max-height: 750px;
     margin: 0 auto;
 }
 
@@ -40,7 +39,7 @@ body {
 
 /* Main game card */
 .game-card {
-    background: #ffffff;
+    background: #ffffffbb;
     padding: 30px;
     text-align: center;
     box-shadow: 0 8px 20px rgba(0, 40, 80, 0.15);
@@ -59,7 +58,7 @@ body {
     max-width: 600px;
     margin: 25px auto;
     padding: 25px;
-    background: #eefaff;
+    background: #ffffffbb;
     border: 2px solid #b5e2f2;
     border-radius: 15px;
     line-height: 1.7;
@@ -76,8 +75,6 @@ body {
     height: auto;
     margin: 15px auto;
 }
-
-/* Input and buttons */
 .game-controls {
     display: flex;
     flex-direction: column;
@@ -85,7 +82,6 @@ body {
     gap: 15px;
     margin-top: 25px;
 }
-
 .guess-form {
     display: flex;
     flex-direction: column;
@@ -107,36 +103,23 @@ button {
     padding: 12px 25px;
     border: none;
     border-radius: 8px;
-    color: white;
+    color: rgb(161, 11, 11);
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: background 0.2s, transform 0.2s;
 }
-
-button:hover {
-    transform: translateY(-2px);
-}
-
 .guess-button {
-    background: #087e8b;
-}
+    background: #12c6e6;
 
-.guess-button:hover {
-    background: #065f69;
 }
 
 .reset-button {
-    background: #d1495b;
+    background: #12c6e6;
 }
-
-.reset-button:hover {
-    background: #a83243;
-}
-
 /* Error message */
 .error-message {
-    color: #b42318;
+    color: #dbd9d9;
     font-weight: bold;
 }
 
@@ -147,15 +130,4 @@ button:hover {
     color: #ffffff;
     background: #164e83;
     border-radius: 0 0 18px 18px;
-}
-
-/* Smaller screens */
-@media (max-width: 600px) {
-    .game-header h1 {
-        font-size: 1.6rem;
-    }
-
-    .game-card {
-        padding: 18px;
-    }
 }
