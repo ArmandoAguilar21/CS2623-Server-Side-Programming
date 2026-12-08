@@ -29,8 +29,12 @@ if (strlen($zip) > 10 || !preg_match('/^(\d{5}(-\d{4})?)$/', $zip)) {
  $errors["zip"] = "Enter a 5-digit or ZIP+4 code.";
 }
 // URL: built-in filter
-if (!filter_var($url, FILTER_VALIDATE_URL)) {
- $errors["url"] = "Enter a valid URL (include https://).";
+if (
+    strlen($url) > 2048 ||
+    !filter_var($url, FILTER_VALIDATE_URL) ||
+    !str_starts_with(strtolower($url), "https://")
+) {
+    $errors["url"] = "Enter a valid URL starting with https://.";
 }
 // Display (XSS-safe)
 foreach ($errors as $field => $msg) {
