@@ -38,10 +38,10 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `active`) VALUES
-(1, 'John', 1),
-(2, 'Sarah', 1),
-(3, 'Michael', 0),
-(4, 'David', 1);
+(1, 'Armando', 1),
+(2, 'Guillermo', 1),
+(3, 'Cecilia', 0),
+(4, 'Yessenia', 1);
 
 --
 -- Indexes for dumped tables

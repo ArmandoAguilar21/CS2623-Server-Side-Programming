@@ -30,7 +30,7 @@ $fileErrorMessage = "";
 try {
 
     $pdo = new PDO(
-        "mysql:host=localhost;dbname=YOUR_DATABASE_NAME;charset=utf8mb4",
+        "mysql:host=localhost;dbname=testdb;charset=utf8mb4",
         "root",
         ""
     );
@@ -120,9 +120,9 @@ try {
 
 try {
 
-    $result = $pdo?->query("SELECT COUNT(*) FROM users");
+    $result = $pdo?->query("SELECT id, name FROM users");
 
-    $count = $result?->fetchColumn() ?? 0;
+    $firstUser = $result?->fetch() ?? null;
 
 } catch (PDOException $e) {
 
@@ -144,10 +144,26 @@ try {
 
     <title>PHP Error Handling - Exercise 20</title>
 </head>
+<h2>Current Date and Time</h2>
+
+<p>
+    <?php
+    $now = new DateTime(
+        "now",
+        new DateTimeZone("America/Chicago")
+    );
+
+    echo htmlspecialchars(
+        $now->format("Y-m-d H:i:s T"),
+        ENT_QUOTES,
+        "UTF-8"
+    );
+    ?>
+</p>
 
 <body>
 
-    <h1>PHP Error Handling Demonstration</h1>
+    <h2>PHP Error Handling Demonstration</h2>
 
     <!-- Database Error Message -->
 

@@ -47,6 +47,22 @@ echo "<td>" . htmlspecialchars($username, ENT_QUOTES, "UTF-8") . "</td>";
 // echo "<td>" . $_POST["username"] . "</td>"; // XSS vulnerability
 
 ?>
+<h2>Current Date and Time</h2>
+
+<p>
+    <?php
+    $now = new DateTime(
+        "now",
+        new DateTimeZone("America/Chicago")
+    );
+
+    echo htmlspecialchars(
+        $now->format("Y-m-d H:i:s T"),
+        ENT_QUOTES,
+        "UTF-8"
+    );
+    ?>
+</p>
 <h2>Validation Results</h2>
 
 <?php if (empty($errors)): ?>
