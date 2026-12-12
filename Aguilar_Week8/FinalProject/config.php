@@ -2,20 +2,19 @@
 declare(strict_types=1);
 
 if ($_SERVER['HTTP_HOST'] === 'localhost') {
-
+    // Local XAMPP database
     $host = 'localhost';
     $username = 'root';
     $password = '';
+    $dbname = 'cs2623_final';
 
 } else {
-
+    // Apollo database
     $host = 'localhost';
-    $username = 'YourUsername';
-    $password = 'YourPassword';
-
+    $username = 'user1241';
+    $password = 'bPCEfprpjy';
+    $dbname = 'user1241_db';
 }
-
-$dbname = 'cs2623_final';
 
 try {
     $pdo = new PDO(
