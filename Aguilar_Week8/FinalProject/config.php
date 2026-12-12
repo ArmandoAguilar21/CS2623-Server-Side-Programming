@@ -1,28 +1,32 @@
 <?php
 declare(strict_types=1);
 
-// Custom exception class
-class TaskException extends RuntimeException
-{
-    public function __construct(
-        string $msg,
-        int $code = 0,
-        ?Throwable $prev = null
-    ) {
-        parent::__construct($msg, $code, $prev);
-    }
+if ($_SERVER['HTTP_HOST'] === 'localhost') {
+
+    $host = 'localhost';
+    $username = 'root';
+    $password = '';
+
+} else {
+
+    $host = 'localhost';
+    $username = 'YourUsername';
+    $password = 'YourPassword';
+
 }
+
+$dbname = 'cs2623_final';
+
 try {
     $pdo = new PDO(
-        "mysql:host=localhost;dbname=cs2623_final;charset=utf8mb4",
-        "root",
-        ""
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
     );
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
-    error_log("Database connection failed: " . $e->getMessage());
-    die("Unable to connect to the database. Please try again later.");
+    error_log($e->getMessage());
+    die('Database connection failed. Please try again later.');
 }

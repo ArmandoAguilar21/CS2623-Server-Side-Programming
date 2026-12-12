@@ -67,6 +67,7 @@ try {
 }
 // Set the timezone for displaying due dates
 $timezone = new DateTimeZone(timezone: "America/Chicago");
+$current_date = new DateTime("now", $timezone);
 // Include the header template
 require_once "includes/header.php";
 ?>
@@ -74,6 +75,8 @@ require_once "includes/header.php";
 <div class="container">
 
     <h2>Welcome, <?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>!</h2>
+    
+     <?=  htmlspecialchars($current_date->format('Y-m-d H:i:s'), ENT_QUOTES, 'UTF-8') ?>
 
     <h3>Your Tasks (<?php echo count($tasks); ?>)</h3>
 

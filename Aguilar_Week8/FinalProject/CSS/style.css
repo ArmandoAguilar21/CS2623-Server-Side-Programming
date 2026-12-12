@@ -51,7 +51,7 @@ nav a:hover {
 
 /* Headings */
 h1, h2, h3 {
-    color: #8109e4;
+    color: #420574;
 }
 
 header h1 {
@@ -91,7 +91,7 @@ button,
     display: inline-block;
     margin-top: 15px;
     padding: 10px 16px;
-    background-color: #263b5e;
+    background-color: #293e63;
     color: white;
     border: none;
     border-radius: 5px;
@@ -185,5 +185,5 @@ footer {
     margin-top: 30px;
     padding: 15px;
     text-align: center;
-    color: #77777700;
+    color: #777777;
 }
