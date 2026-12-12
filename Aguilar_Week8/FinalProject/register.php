@@ -74,7 +74,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-
+// Set the timezone for displaying dates
+$timezone = new DateTimeZone(timezone: "America/Chicago");
 require_once "includes/header.php";
 ?>
 

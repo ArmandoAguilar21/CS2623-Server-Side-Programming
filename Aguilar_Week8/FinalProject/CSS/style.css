@@ -24,8 +24,8 @@ body {
 
 /* Header and navigation */
 header {
-    background-color: #263b5e;
-    color: white;
+    background-color: #8109e488;
+    color: rgb(235, 175, 225);
     padding: 18px 5%;
 }
 
@@ -51,7 +51,7 @@ nav a:hover {
 
 /* Headings */
 h1, h2, h3 {
-    color: #263b5e;
+    color: #8109e4;
 }
 
 header h1 {
@@ -147,7 +147,7 @@ tr:nth-child(even) {
 
 /* Task status */
 .pending {
-    color: #9a6700;
+    color: #00beb4;
     font-weight: bold;
 }
 
@@ -157,7 +157,7 @@ tr:nth-child(even) {
 }
 
 .done {
-    color: #237a3b;
+    color: #0bb93c;
     font-weight: bold;
 }
 
@@ -185,31 +185,5 @@ footer {
     margin-top: 30px;
     padding: 15px;
     text-align: center;
-    color: #777;
-}
-
-/* Mobile layout */
-@media screen and (max-width: 600px) {
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin-bottom: 10px;
-    }
-
-    table {
-        font-size: 13px;
-    }
-
-    th,
-    td {
-        padding: 8px;
-    }
-
-    .filters {
-        display: block;
-    }
+    color: #77777700;
 }

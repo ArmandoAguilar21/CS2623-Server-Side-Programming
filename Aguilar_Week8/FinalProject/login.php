@@ -43,7 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $error = "Unable to log in. Please try again later.";
     }
 }
-
+// Set the timezone for displaying dates
+$timezone = new DateTimeZone(timezone: "America/Chicago");
 require_once "includes/header.php";
 ?>
 

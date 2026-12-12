@@ -8,5 +8,6 @@
 ## Rejected
 
 ## Improved
+- When Creating Comments, Copilot suggested what each // to be. I accepted if the comment I wanted was correct.
 
 

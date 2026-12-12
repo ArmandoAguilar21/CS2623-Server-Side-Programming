@@ -5,14 +5,14 @@ require_once "auth_check.php";
 require_once "config.php";
 
 $errors = [];
-
+// Initialize form fields with default values
 $title = "";
 $description = "";
 $category_id = "";
 $priority = "medium";
 $status = "pending";
 $due_date = "";
-
+// Load categories from the database
 try {
     $categoryStmt = $pdo->prepare("
         SELECT id, name
@@ -116,7 +116,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-
+// Set the timezone for displaying due dates
+$timezone = new DateTimeZone(timezone: "America/Chicago");
 require_once "includes/header.php";
 ?>
 

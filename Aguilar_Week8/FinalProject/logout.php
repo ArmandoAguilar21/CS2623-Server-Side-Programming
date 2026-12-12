@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
+// Start the session
 session_start();
 
 $_SESSION = [];
-
+// If the session uses cookies, delete the session cookie
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
 
@@ -17,8 +18,8 @@ if (ini_get("session.use_cookies")) {
         $params["httponly"]
     );
 }
-
+// Destroy the session
 session_destroy();
-
+// Redirect to the login page
 header("Location: login.php");
 exit;

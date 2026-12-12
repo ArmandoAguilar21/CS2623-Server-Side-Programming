@@ -3,13 +3,13 @@ declare(strict_types=1);
 
 require_once "auth_check.php";
 require_once "config.php";
-
+// Get the username from the session, defaulting to "User" if not set
 $username = $_SESSION["username"] ?? "User";
-
+// Get filter parameters from the query string
 $status = filter_input(INPUT_GET, "status", FILTER_UNSAFE_RAW) ?? "";
 $priority = filter_input(INPUT_GET, "priority", FILTER_UNSAFE_RAW) ?? "";
 $search = trim(filter_input(INPUT_GET, "search", FILTER_UNSAFE_RAW) ?? "");
-
+// Validate the status and priority values
 if (!in_array($status, ["", "pending", "in_progress", "done"], true)) {
     $status = "";
 }
@@ -21,7 +21,7 @@ if (!in_array($priority, ["", "low", "medium", "high"], true)) {
 if (strlen($search) > 100) {
     $search = substr($search, 0, 100);
 }
-
+// Initialize an empty array for tasks 
 try {
     $sql = "
         SELECT tasks.*, categories.name AS category_name
@@ -45,7 +45,7 @@ try {
     }
 
     if (strlen($search) > 0) {
-        // Treat %, _ and ! as ordinary search characters instead of SQL wildcards.
+        // Escape special characters for SQL LIKE query
         if (str_contains($search, "%") || str_contains($search, "_") || str_contains($search, "!")) {
             $search = strtr($search, ["!" => "!!", "%" => "!%", "_" => "!_"]);
         }
@@ -65,9 +65,9 @@ try {
     $tasks = [];
     $error = "Unable to load your tasks.";
 }
-
+// Set the timezone for displaying due dates
 $timezone = new DateTimeZone(timezone: "America/Chicago");
-
+// Include the header template
 require_once "includes/header.php";
 ?>
 

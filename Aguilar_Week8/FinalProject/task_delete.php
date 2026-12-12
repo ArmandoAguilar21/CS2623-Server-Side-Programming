@@ -63,7 +63,8 @@ try {
     error_log("Task delete error: " . $e->getMessage());
     $error = "Unable to delete this task. Please try again.";
 }
-
+// Set the timezone for displaying dates
+$timezone = new DateTimeZone(timezone: "America/Chicago");
 require_once "includes/header.php";
 ?>
 
